@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost IOL Simulator v1 (English)</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#111;color:#eee}
+.wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:20px}
+.panel{background:#1c1c1c;border-radius:16px;padding:16px}
+.stage{display:flex;align-items:center;justify-content:center;height:420px;border-radius:16px;background:#000;position:relative;overflow:hidden}
+.target{position:relative;font-size:92px;font-weight:700;color:#fff;letter-spacing:2px}
+.ghost{position:absolute;top:0;left:0;pointer-events:none}
+label{display:block;margin-top:12px;font-size:14px}
+input,select{width:100%}
+.row{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:center}
+button{margin-top:14px;padding:10px 14px;border:none;border-radius:10px;background:#3b82f6;color:#fff;cursor:pointer}
+textarea{width:100%;height:120px;background:#000;color:#0f0;margin-top:10px}
+.small{font-size:12px;color:#bbb}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<div class='panel'>
+<h2>Visual Matching Stage</h2>
+<div id='stage' class='stage'>
+<div id='target' class='target'>E<div id='ghost' class='ghost'>E</div></div>
+</div>
+<p class='small'>Adjust the controls until the image matches the patient's perceived ghosting as closely as possible.</p>
+</div>
+<div class='panel'>
+<h2>Controls</h2>
+<label>Target Character</label><select id='char'><option>E</option><option>C</option><option>8</option><option>A</option><option>あ</option></select>
+<label>Ghost distance(px)</label><div class='row'><input id='dist' type='range' min='0' max='40' value='8'><span id='distv'>8</span></div>
+<label>Direction(°)</label><div class='row'><input id='dir' type='range' min='0' max='360' value='0'><span id='dirv'>0</span></div>
+<label>Opacity(%)</label><div class='row'><input id='opa' type='range' min='0' max='100' value='35'><span id='opav'>35</span></div>
+<label>Blur(px)</label><div class='row'><input id='blur' type='range' min='0' max='12' value='1'><span id='blurv'>1</span></div>
+<label>Lighting Mode</label><select id='mode'><option value='night'>Night</option><option value='day'>Day</option></select>
+<label>Patient ID</label><input id='pid' placeholder='ID'>
+<label>Eye</label><select id='eye'><option>Right Eye</option><option>Left Eye</option><option>Both Eyes</option></select>
+<button onclick='saveData()'>Generate CSV Row</button>
+<textarea id='out'></textarea>
+</div>
+</div>
+<script>
+const ids=['dist','dir','opa','blur']; ids.forEach(i=>document.getElementById(i).oninput=update);
+document.getElementById('char').onchange=update;document.getElementById('mode').onchange=update;
+function update(){
+const t=document.getElementById('target'); const g=document.getElementById('ghost');
+const ch=document.getElementById('char').value; t.childNodes[0].textContent=ch; g.textContent=ch;
+const dist=+distEl().value, dir=+dirEl().value*Math.PI/180;
+const x=Math.cos(dir)*dist, y=Math.sin(dir)*dist;
+g.style.transform=`translate(${x}px,${y}px)`;
+g.style.opacity=(+opaEl().value)/100;
+g.style.filter=`blur(${blurEl().value}px)`;
+['dist','dir','opa','blur'].forEach(k=>document.getElementById(k+'v').textContent=document.getElementById(k).value);
+const mode=document.getElementById('mode').value;
+if(mode==='day'){document.getElementById('stage').style.background='#d9d9d9';t.style.color='#111';g.style.color='#111';}
+else{document.getElementById('stage').style.background='#000';t.style.color='#fff';g.style.color='#fff';}
+}
+function distEl(){return document.getElementById('dist')} function dirEl(){return document.getElementById('dir')} function opaEl(){return document.getElementById('opa')} function blurEl(){return document.getElementById('blur')}
+function saveData(){
+const vals=[new Date().toISOString(),pid.value,eye.value,char.value,dist.value,dir.value,opa.value,blur.value,mode.value];
+out.value='datetime,patient_id,eye,char,distance,direction,opacity,blur,mode\n'+vals.join(',');
+}
+update();
+</script>
+</body>
+</html>
