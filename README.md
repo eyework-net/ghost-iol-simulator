@@ -85,7 +85,7 @@ This project can be published easily with GitHub Pages.
 6. After deployment, the page will be available at:
 
 ```text
-https://YOUR-USERNAME.github.io/ghost-iol-simulator/
+https://eyework-net.github.io/ghost-iol-simulator/
 ```
 
 ## Notes
