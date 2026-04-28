@@ -2,6 +2,8 @@
 
 A browser-based visual matching tool for simulating postoperative ghosting after intraocular lens (IOL) implantation.
 
+https://eyework-net.github.io/ghost-iol-simulator/
+
 ## Overview
 
 Ghost IOL Simulator v1 is a simple web-based tool designed to help reproduce a patient's perceived ghosting phenomenon after IOL implantation. The interface allows the examiner or patient to adjust ghost distance, direction, opacity, blur, and lighting mode until the displayed image resembles the patient's subjective visual experience as closely as possible.
@@ -50,43 +52,6 @@ Examples of candidate outcome measures:
 4. Enter patient ID and eye information.
 5. Click **Generate CSV Row**.
 6. Copy and save the generated data.
-
-## File Structure
-
-Recommended repository structure:
-
-```text
-Ghost-IOL-Simulator/
-├─ index.html
-├─ README.md
-└─ LICENSE
-```
-
-## GitHub Pages
-
-This project can be published easily with GitHub Pages.
-
-### Recommended setup
-
-* Repository name: `ghost-iol-simulator`
-* Main file name: `index.html`
-
-### Publish steps
-
-1. Upload `index.html` to the repository root.
-2. Add this README.
-3. Go to **Settings** → **Pages**.
-4. Under **Build and deployment**, choose:
-
-   * **Source**: Deploy from a branch
-   * **Branch**: `main`
-   * **Folder**: `/ (root)`
-5. Save.
-6. After deployment, the page will be available at:
-
-```text
-https://eyework-net.github.io/ghost-iol-simulator/
-```
 
 ## Notes
 
